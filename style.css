@@ -1273,3 +1273,115 @@ body.modal-open {
     }
 
 }
+
+/* =========================================
+   KIFARU GLOBAL LOGISTICS
+   EAST AFRICA COUNTRY DETAILS MODAL
+========================================= */
+
+.country-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.country-modal.active {
+    visibility: visible;
+    opacity: 1;
+}
+
+.country-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 15, 30, 0.78);
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+}
+
+.country-modal-content {
+    position: relative;
+    z-index: 1;
+    width: min(480px, 100%);
+    padding: 45px;
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid rgba(102, 181, 255, 0.3);
+    border-radius: 9px;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+}
+
+.country-modal.active .country-modal-content {
+    transform: translateY(0);
+}
+
+.country-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--navy);
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.country-modal-close:hover {
+    background: var(--navy);
+    color: var(--white);
+    border-color: var(--navy);
+}
+
+.country-modal-content h2 {
+    color: var(--navy);
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.country-modal-description {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 24px;
+}
+
+.country-status {
+    display: inline-flex;
+    padding: 10px 14px;
+    border-radius: 4px;
+    background: #E8F3FC;
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.network-countries span[role="button"] {
+    cursor: pointer;
+}
+
+.network-countries span[role="button"]:focus-visible {
+    outline: 3px solid var(--light-blue);
+    outline-offset: 4px;
+}
+
+@media (max-width: 480px) {
+    .country-modal-content {
+        padding: 35px 25px;
+    }
+
+    .country-modal-content h2 {
+        font-size: 25px;
+    }
+}
