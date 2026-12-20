@@ -724,3 +724,220 @@ input {
     }
 
 }
+
+
+/* =========================================
+   KIFARU GLOBAL LOGISTICS
+   PREMIUM CORPORATE GLASS UI
+========================================= */
+
+/* GLASS NAVIGATION */
+
+.header {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(37, 133, 217, 0.15);
+    box-shadow: 0 5px 25px rgba(16, 31, 56, 0.05);
+}
+
+/* NAVIGATION HOVER EFFECT */
+
+.navigation a:not(.nav-button) {
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.navigation a:not(.nav-button)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: var(--blue);
+    transition: width 0.3s ease;
+}
+
+.navigation a:not(.nav-button):hover::after {
+    width: 100%;
+}
+
+/* PREMIUM NAVIGATION BUTTON */
+
+.navigation .nav-button {
+    box-shadow: 0 5px 18px rgba(37, 133, 217, 0.25);
+}
+
+.navigation .nav-button:hover {
+    box-shadow: 0 8px 25px rgba(16, 31, 56, 0.2);
+    transform: translateY(-2px);
+}
+
+/* GLASS HERO LIGHTING */
+
+.hero {
+    background:
+        radial-gradient(
+            circle at 80% 20%,
+            rgba(102, 181, 255, 0.22),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 15% 85%,
+            rgba(37, 133, 217, 0.18),
+            transparent 35%
+        ),
+        linear-gradient(
+            120deg,
+            #091529,
+            #101F38 60%,
+            #173C65
+        );
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    right: -150px;
+    top: 80px;
+    border: 1px solid rgba(102, 181, 255, 0.18);
+    border-radius: 50%;
+    box-shadow:
+        0 0 80px rgba(37, 133, 217, 0.12),
+        inset 0 0 60px rgba(37, 133, 217, 0.08);
+    pointer-events: none;
+}
+
+/* GLASS SERVICE CARDS */
+
+.service-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(37, 133, 217, 0.12);
+    box-shadow: 0 8px 25px rgba(16, 31, 56, 0.035);
+}
+
+.service-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(
+        90deg,
+        var(--blue),
+        var(--light-blue)
+    );
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover::before {
+    transform: scaleX(1);
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 35px rgba(16, 31, 56, 0.09);
+}
+
+/* GLASS INDUSTRY PANELS */
+
+.industry-grid div {
+    background: rgba(37, 133, 217, 0.045);
+    border: 1px solid rgba(37, 133, 217, 0.1);
+    border-left: 3px solid var(--blue);
+    transition: all 0.3s ease;
+}
+
+.industry-grid div:hover {
+    background: rgba(37, 133, 217, 0.1);
+    transform: translateX(4px);
+}
+
+/* NETWORK GLASS PANELS */
+
+.network-countries span {
+    background: rgba(255, 255, 255, 0.055);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: all 0.3s ease;
+}
+
+.network-countries span:hover {
+    background: rgba(37, 133, 217, 0.25);
+    border-color: var(--light-blue);
+}
+
+/* TRACKING GLASS PANEL */
+
+.tracking-box {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(37, 133, 217, 0.15);
+    box-shadow: 0 15px 40px rgba(16, 31, 56, 0.06);
+}
+
+/* BUTTON TRANSITIONS */
+
+.primary-button,
+.secondary-button {
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.primary-button:hover,
+.secondary-button:hover {
+    transform: translateY(-2px);
+}
+
+/* BRAND HOVER */
+
+.brand {
+    transition: opacity 0.25s ease;
+}
+
+.brand:hover {
+    opacity: 0.82;
+}
+
+/* MOBILE GLASS NAVIGATION */
+
+@media (max-width: 760px) {
+
+    .navigation {
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+    }
+
+    .hero::before {
+        width: 250px;
+        height: 250px;
+        right: -150px;
+        top: 120px;
+    }
+
+}
+
+/* REDUCE MOTION FOR ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
