@@ -632,15 +632,87 @@ document.addEventListener("keydown", function (event) {
 });
 
    
+
 // =========================================
 // ANIMATED STATISTICS COUNTER
 // =========================================
 
 const statisticNumbers = document.querySelectorAll(".stat-number");
 
-const statisticsSection = document.querySelector("#statistics");
+const statisticsSection = document.getElementById("statistics");
 
-let statisticsStarted = false;
+function startStatisticsAnimation() {
+
+    if (!statisticsSection || statisticNumbers.length === 0) {
+        return;
+    }
+
+    statisticNumbers.forEach(function (number) {
+
+        const target = Number(number.dataset.target);
+
+        if (!Number.isFinite(target)) return;
+
+        const duration = 1600;
+        const startTime = performance.now();
+
+        function updateNumber(currentTime) {
+
+            const progress = Math.min(
+                (currentTime - startTime) / duration,
+                1
+            );
+
+            const easedProgress = 1 - Math.pow(1 - progress, 3);
+
+            number.textContent = Math.floor(easedProgress * target);
+
+            if (progress < 1) {
+                requestAnimationFrame(updateNumber);
+            } else {
+                number.textContent = target;
+            }
+
+        }
+
+        requestAnimationFrame(updateNumber);
+
+    });
+
+}
+
+if (statisticsSection) {
+
+    if ("IntersectionObserver" in window) {
+
+        const statisticsObserver = new IntersectionObserver(
+            function (entries, observer) {
+
+                entries.forEach(function (entry) {
+
+                    if (entry.isIntersecting) {
+
+                        startStatisticsAnimation();
+
+                        observer.disconnect();
+
+                    }
+
+                });
+
+            },
+            { threshold: 0.15 }
+        );
+
+        statisticsObserver.observe(statisticsSection);
+
+    } else {
+
+        startStatisticsAnimation();
+
+    }
+
+}
 
 function animateStatistics() {
 
