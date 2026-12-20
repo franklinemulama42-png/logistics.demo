@@ -329,5 +329,173 @@ document.addEventListener("DOMContentLoaded", function () {
 
     serviceModal.querySelector(".service-contact-link")
         .addEventListener("click", closeServiceModal);
+   
+    // EAST AFRICA NETWORK INTERACTION
+
+    const countryDetails = {
+        "KENYA": {
+            title: "Kenya",
+            description:
+                "Kenya is the planned home market and starting point for Kifaru Global Logistics.",
+            status: "Planned home market"
+        },
+
+        "UGANDA": {
+            title: "Uganda",
+            description:
+                "Uganda is part of the company's intended regional expansion network.",
+            status: "Planned regional expansion"
+        },
+
+        "TANZANIA": {
+            title: "Tanzania",
+            description:
+                "Tanzania is an intended regional market for future logistics and distribution partnerships.",
+            status: "Planned regional expansion"
+        },
+
+        "RWANDA": {
+            title: "Rwanda",
+            description:
+                "Rwanda is included in the company's long-term East African network ambition.",
+            status: "Planned regional expansion"
+        }
+    };
+
+    const countryModal = document.createElement("div");
+
+    countryModal.className = "country-modal";
+
+    countryModal.setAttribute("aria-hidden", "true");
+
+    countryModal.innerHTML = `
+        <div class="country-modal-backdrop"></div>
+
+        <div class="country-modal-content"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="country-modal-title">
+
+            <button type="button"
+                    class="country-modal-close"
+                    aria-label="Close country information">
+                &times;
+            </button>
+
+            <span class="section-label">
+                REGIONAL NETWORK
+            </span>
+
+            <h2 id="country-modal-title"></h2>
+
+            <p class="country-modal-description"></p>
+
+            <div class="country-status"></div>
+
+        </div>
+    `;
+
+    document.body.appendChild(countryModal);
+
+    const countryTitle = countryModal.querySelector(
+        "#country-modal-title"
+    );
+
+    const countryDescription = countryModal.querySelector(
+        ".country-modal-description"
+    );
+
+    const countryStatus = countryModal.querySelector(
+        ".country-status"
+    );
+
+    function closeCountryModal() {
+
+        countryModal.classList.remove("active");
+
+        countryModal.setAttribute("aria-hidden", "true");
+
+        document.body.classList.remove("modal-open");
+
+    }
+
+    function openCountryModal(countryName) {
+
+        const details = countryDetails[countryName];
+
+        if (!details) return;
+
+        countryTitle.textContent = details.title;
+
+        countryDescription.textContent = details.description;
+
+        countryStatus.textContent = details.status;
+
+        countryModal.classList.add("active");
+
+        countryModal.setAttribute("aria-hidden", "false");
+
+        document.body.classList.add("modal-open");
+
+        countryModal.querySelector(".country-modal-close").focus();
+
+    }
+
+    document.querySelectorAll(".network-countries span").forEach(
+        function (country) {
+
+            const countryName = country.textContent.trim();
+
+            if (!countryDetails[countryName]) return;
+
+            country.setAttribute("tabindex", "0");
+
+            country.setAttribute("role", "button");
+
+            country.setAttribute(
+                "aria-label",
+                "View network information for " + countryName
+            );
+
+            country.addEventListener("click", function () {
+
+                openCountryModal(countryName);
+
+            });
+
+            country.addEventListener("keydown", function (event) {
+
+                if (event.key === "Enter" || event.key === " ") {
+
+                    event.preventDefault();
+
+                    openCountryModal(countryName);
+
+                }
+
+            });
+
+        }
+    );
+
+    countryModal.querySelector(".country-modal-close")
+        .addEventListener("click", closeCountryModal);
+
+    countryModal.querySelector(".country-modal-backdrop")
+        .addEventListener("click", closeCountryModal);
+
+    document.addEventListener("keydown", function (event) {
+
+        if (
+            event.key === "Escape" &&
+            countryModal.classList.contains("active")
+        ) {
+
+            closeCountryModal();
+
+        }
+
+    });
+
 
 });
