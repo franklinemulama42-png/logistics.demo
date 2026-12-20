@@ -498,4 +498,137 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
+   
+// =========================================
+// INDUSTRY DETAILS INTERACTION
+// =========================================
+
+const industryDetails = {
+    "manufacturing": {
+        title: "Manufacturing",
+        description: "Planned logistics support for manufacturers moving raw materials, equipment and finished products.",
+        services: "Transportation, freight forwarding and supply chain coordination."
+    },
+
+    "retail": {
+        title: "Retail and Supermarkets",
+        description: "Planned distribution support to help retailers move stock between suppliers, warehouses and stores.",
+        services: "Distribution, warehousing and transportation."
+    },
+
+    "ecommerce": {
+        title: "E-commerce",
+        description: "Planned delivery and fulfilment support for online businesses handling customer orders.",
+        services: "Courier services, order distribution and delivery coordination."
+    },
+
+    "agriculture": {
+        title: "Agriculture",
+        description: "Planned logistics support for agricultural producers, suppliers and businesses moving farm products.",
+        services: "Transportation, distribution and supply chain coordination."
+    },
+
+    "import-export": {
+        title: "Import and Export",
+        description: "Planned support for businesses moving goods across international borders.",
+        services: "Freight forwarding, transportation and logistics coordination."
+    },
+
+    "wholesale": {
+        title: "Wholesale Distribution",
+        description: "Planned distribution support for wholesalers supplying retailers and other businesses.",
+        services: "Warehousing, transportation and distribution."
+    }
+};
+
+const industryModal = document.createElement("div");
+
+industryModal.className = "industry-modal";
+
+industryModal.setAttribute("aria-hidden", "true");
+
+industryModal.innerHTML = `
+    <div class="industry-modal-backdrop"></div>
+
+    <div class="industry-modal-content"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="industry-modal-title">
+
+        <button type="button"
+                class="industry-modal-close"
+                aria-label="Close industry information">
+            &times;
+        </button>
+
+        <span class="section-label">INDUSTRY INFORMATION</span>
+
+        <h2 id="industry-modal-title"></h2>
+
+        <p class="industry-modal-description"></p>
+
+        <h3>Relevant planned services</h3>
+
+        <p class="industry-modal-services"></p>
+
+    </div>
+`;
+
+document.body.appendChild(industryModal);
+
+const industryTitle = industryModal.querySelector(
+    "#industry-modal-title"
+);
+
+const industryDescription = industryModal.querySelector(
+    ".industry-modal-description"
+);
+
+const industryServices = industryModal.querySelector(
+    ".industry-modal-services"
+);
+
+function closeIndustryModal() {
+    industryModal.classList.remove("active");
+    industryModal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+}
+
+function openIndustryModal(industryName) {
+    const details = industryDetails[industryName];
+
+    if (!details) return;
+
+    industryTitle.textContent = details.title;
+    industryDescription.textContent = details.description;
+    industryServices.textContent = details.services;
+
+    industryModal.classList.add("active");
+    industryModal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+
+    industryModal.querySelector(".industry-modal-close").focus();
+}
+
+document.querySelectorAll(".industry-card").forEach(function (card) {
+    card.addEventListener("click", function () {
+        openIndustryModal(card.dataset.industry);
+    });
+});
+
+industryModal.querySelector(".industry-modal-close")
+    .addEventListener("click", closeIndustryModal);
+
+industryModal.querySelector(".industry-modal-backdrop")
+    .addEventListener("click", closeIndustryModal);
+
+document.addEventListener("keydown", function (event) {
+    if (
+        event.key === "Escape" &&
+        industryModal.classList.contains("active")
+    ) {
+        closeIndustryModal();
+    }
+});
+
 });
