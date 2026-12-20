@@ -484,6 +484,19 @@ document.addEventListener("DOMContentLoaded", function () {
     countryModal.querySelector(".country-modal-backdrop")
         .addEventListener("click", closeCountryModal);
 
+   // INTERACTIVE MAP COUNTRY MARKERS
+
+document.querySelectorAll(".map-country").forEach(function (marker) {
+
+    marker.addEventListener("click", function () {
+
+        const countryName = marker.dataset.mapCountry;
+
+        openCountryModal(countryName);
+
+    });
+
+});
     document.addEventListener("keydown", function (event) {
 
         if (
