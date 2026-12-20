@@ -1,7 +1,7 @@
 
 /* =========================================
    KIFARU GLOBAL LOGISTICS
-   WEBSITE INTERACTIONS
+   INTERACTIVE WEBSITE SYSTEM
 ========================================= */
 
 "use strict";
@@ -28,11 +28,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
-        // CLOSE MENU AFTER SELECTING A LINK
-
-        const navigationLinks = navigation.querySelectorAll("a");
-
-        navigationLinks.forEach(function (link) {
+        navigation.querySelectorAll("a").forEach(function (link) {
 
             link.addEventListener("click", function () {
 
@@ -48,8 +44,6 @@ document.addEventListener("DOMContentLoaded", function () {
             });
 
         });
-
-        // CLOSE MENU WHEN RETURNING TO DESKTOP WIDTH
 
         window.addEventListener("resize", function () {
 
@@ -76,9 +70,264 @@ document.addEventListener("DOMContentLoaded", function () {
     const currentYear = document.getElementById("current-year");
 
     if (currentYear) {
-
         currentYear.textContent = new Date().getFullYear();
+    }
+
+
+    // SERVICE INFORMATION
+
+    const serviceDetails = {
+        "Transportation": {
+            title: "Transportation Services",
+            description:
+                "Coordinated movement of commercial goods between collection points, distribution centres and delivery destinations.",
+            features: [
+                "Commercial cargo movement",
+                "Delivery coordination",
+                "Transport planning",
+                "Shipment documentation"
+            ]
+        },
+
+        "Freight Forwarding": {
+            title: "Freight Forwarding",
+            description:
+                "Freight coordination services designed to support domestic and international cargo movement through authorised partners.",
+            features: [
+                "Freight coordination",
+                "Import and export support",
+                "Cargo documentation coordination",
+                "Transport partner management"
+            ]
+        },
+
+        "Warehousing": {
+            title: "Warehousing Solutions",
+            description:
+                "Planned storage and inventory-handling solutions to support business distribution and supply-chain operations.",
+            features: [
+                "Goods receiving",
+                "Inventory recording",
+                "Storage coordination",
+                "Dispatch preparation"
+            ]
+        },
+
+        "Courier Services": {
+            title: "Courier Services",
+            description:
+                "Parcel collection and delivery coordination for businesses that need reliable movement of smaller shipments.",
+            features: [
+                "Parcel collection",
+                "Delivery coordination",
+                "Recipient confirmation",
+                "Delivery records"
+            ]
+        },
+
+        "Distribution": {
+            title: "Distribution Services",
+            description:
+                "Coordinated distribution of products from suppliers and distribution points to business destinations.",
+            features: [
+                "Business-to-business distribution",
+                "Delivery scheduling",
+                "Route coordination",
+                "Delivery reporting"
+            ]
+        },
+
+        "Supply Chain Management": {
+            title: "Supply Chain Management",
+            description:
+                "Integrated coordination of logistics activities, shipment information and distribution processes.",
+            features: [
+                "Shipment coordination",
+                "Supply-chain visibility",
+                "Logistics planning",
+                "Operational reporting"
+            ]
+        }
+    };
+
+
+    // CREATE SERVICE DETAILS MODAL
+
+    const serviceModal = document.createElement("div");
+
+    serviceModal.className = "service-modal";
+
+    serviceModal.setAttribute("aria-hidden", "true");
+
+    serviceModal.innerHTML = `
+        <div class="service-modal-backdrop"></div>
+
+        <div
+            class="service-modal-content"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="service-modal-title">
+
+            <button
+                type="button"
+                class="service-modal-close"
+                aria-label="Close service information">
+                &times;
+            </button>
+
+            <span class="section-label">
+                KIFARU GLOBAL LOGISTICS
+            </span>
+
+            <h2 id="service-modal-title"></h2>
+
+            <p class="service-modal-description"></p>
+
+            <h3>Service capabilities</h3>
+
+            <ul class="service-modal-features"></ul>
+
+            <a href="#contact" class="primary-button service-contact-link">
+                Contact Our Team
+            </a>
+
+        </div>
+    `;
+
+    document.body.appendChild(serviceModal);
+
+
+    // OPEN AND CLOSE SERVICE MODAL
+
+    const modalTitle = serviceModal.querySelector(
+        "#service-modal-title"
+    );
+
+    const modalDescription = serviceModal.querySelector(
+        ".service-modal-description"
+    );
+
+    const modalFeatures = serviceModal.querySelector(
+        ".service-modal-features"
+    );
+
+    const closeButton = serviceModal.querySelector(
+        ".service-modal-close"
+    );
+
+    const backdrop = serviceModal.querySelector(
+        ".service-modal-backdrop"
+    );
+
+    function closeServiceModal() {
+
+        serviceModal.classList.remove("active");
+
+        serviceModal.setAttribute("aria-hidden", "true");
+
+        document.body.classList.remove("modal-open");
 
     }
+
+    function openServiceModal(serviceName) {
+
+        const details = serviceDetails[serviceName];
+
+        if (!details) return;
+
+        modalTitle.textContent = details.title;
+
+        modalDescription.textContent = details.description;
+
+        modalFeatures.replaceChildren();
+
+        details.features.forEach(function (feature) {
+
+            const item = document.createElement("li");
+
+            item.textContent = feature;
+
+            modalFeatures.appendChild(item);
+
+        });
+
+        serviceModal.classList.add("active");
+
+        serviceModal.setAttribute("aria-hidden", "false");
+
+        document.body.classList.add("modal-open");
+
+        closeButton.focus();
+
+    }
+
+
+    // MAKE SERVICE CARDS CLICKABLE
+
+    document.querySelectorAll(".service-card").forEach(function (card) {
+
+        const heading = card.querySelector("h3");
+
+        if (!heading) return;
+
+        const serviceName = heading.textContent.trim();
+
+        if (!serviceDetails[serviceName]) return;
+
+        card.setAttribute("tabindex", "0");
+
+        card.setAttribute("role", "button");
+
+        card.setAttribute(
+            "aria-label",
+            "View details about " + serviceName
+        );
+
+        card.addEventListener("click", function () {
+
+            openServiceModal(serviceName);
+
+        });
+
+        card.addEventListener("keydown", function (event) {
+
+            if (event.key === "Enter" || event.key === " ") {
+
+                event.preventDefault();
+
+                openServiceModal(serviceName);
+
+            }
+
+        });
+
+    });
+
+
+    closeButton.addEventListener("click", closeServiceModal);
+
+    backdrop.addEventListener("click", closeServiceModal);
+
+
+    // CLOSE MODAL WITH ESCAPE KEY
+
+    document.addEventListener("keydown", function (event) {
+
+        if (
+            event.key === "Escape" &&
+            serviceModal.classList.contains("active")
+        ) {
+
+            closeServiceModal();
+
+        }
+
+    });
+
+
+    // CLOSE MODAL BEFORE NAVIGATING TO CONTACT
+
+    serviceModal.querySelector(".service-contact-link")
+        .addEventListener("click", closeServiceModal);
 
 });
