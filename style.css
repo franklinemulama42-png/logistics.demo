@@ -1627,3 +1627,195 @@ body.modal-open {
         padding: 28px 18px;
     }
 }
+
+
+/* =========================================
+   KIFARU GLOBAL LOGISTICS
+   INTERACTIVE EAST AFRICA NETWORK MAP
+========================================= */
+
+.regional-map-section {
+    padding: 90px 0;
+    background: #f4f8fc;
+}
+
+.regional-map-section .section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 45px;
+}
+
+.regional-map-section .section-heading h2 {
+    color: var(--navy);
+    font-size: clamp(28px, 4vw, 38px);
+    margin: 15px 0;
+}
+
+.regional-map-section .section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.regional-map-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 25px;
+    background: linear-gradient(145deg, #101F38, #19395d);
+    border: 1px solid rgba(102, 181, 255, 0.25);
+    border-radius: 12px;
+    box-shadow: 0 25px 60px rgba(16, 31, 56, 0.16);
+}
+
+.regional-map {
+    position: relative;
+    width: 100%;
+    height: 460px;
+    overflow: hidden;
+    border-radius: 8px;
+    background:
+        radial-gradient(
+            circle at 50% 45%,
+            rgba(102, 181, 255, 0.13),
+            transparent 60%
+        ),
+        rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.regional-map::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.15;
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, 0.12) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.12) 1px,
+            transparent 1px
+        );
+    background-size: 40px 40px;
+}
+
+.map-connections {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.map-route-line {
+    fill: none;
+    stroke: var(--light-blue);
+    stroke-width: 2;
+    stroke-dasharray: 7 8;
+    opacity: 0.65;
+}
+
+.map-country {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 13px;
+    border: 1px solid rgba(102, 181, 255, 0.35);
+    border-radius: 5px;
+    background: rgba(16, 31, 56, 0.9);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    transform: translate(-50%, -50%);
+}
+
+.map-country:hover {
+    background: #2585D9;
+    border-color: #66B5FF;
+    box-shadow: 0 0 25px rgba(102, 181, 255, 0.4);
+    transform: translate(-50%, -50%) scale(1.06);
+}
+
+.map-country:focus-visible {
+    outline: 3px solid #66B5FF;
+    outline-offset: 4px;
+}
+
+.map-marker {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #66B5FF;
+    box-shadow: 0 0 12px rgba(102, 181, 255, 0.9);
+}
+
+.kenya {
+    left: 58%;
+    top: 33%;
+}
+
+.uganda {
+    left: 42%;
+    top: 45%;
+}
+
+.tanzania {
+    left: 61%;
+    top: 73%;
+}
+
+.rwanda {
+    left: 46%;
+    top: 59%;
+}
+
+.map-caption {
+    position: absolute;
+    right: 18px;
+    bottom: 16px;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.map-instructions {
+    padding: 20px 10px 5px;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 12px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .regional-map-section {
+        padding: 65px 0;
+    }
+
+    .regional-map-container {
+        padding: 12px;
+    }
+
+    .regional-map {
+        height: 360px;
+    }
+
+    .map-country {
+        gap: 6px;
+        padding: 8px 9px;
+        font-size: 11px;
+    }
+
+    .map-caption {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+}
