@@ -1117,3 +1117,159 @@ input {
     }
 
 }
+
+
+/* =========================================
+   KIFARU GLOBAL LOGISTICS
+   SERVICE DETAILS GLASS MODAL
+========================================= */
+
+.service-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.service-modal.active {
+    visibility: visible;
+    opacity: 1;
+}
+
+.service-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 15, 30, 0.78);
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+}
+
+.service-modal-content {
+    position: relative;
+    z-index: 1;
+    width: min(520px, 100%);
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 45px;
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid rgba(102, 181, 255, 0.3);
+    border-radius: 9px;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+}
+
+.service-modal.active .service-modal-content {
+    transform: translateY(0);
+}
+
+.service-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--navy);
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.service-modal-close:hover {
+    background: var(--navy);
+    color: var(--white);
+    border-color: var(--navy);
+}
+
+.service-modal-content .section-label {
+    margin-bottom: 15px;
+}
+
+.service-modal-content h2 {
+    color: var(--navy);
+    font-size: 30px;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.service-modal-description {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.service-modal-content h3 {
+    color: var(--navy);
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.service-modal-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin-bottom: 30px;
+}
+
+.service-modal-features li {
+    position: relative;
+    padding-left: 22px;
+    color: var(--text);
+    font-size: 13px;
+}
+
+.service-modal-features li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--blue);
+}
+
+.service-modal-content .primary-button {
+    width: 100%;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+/* INTERACTIVE SERVICE CARDS */
+
+.service-card[role="button"] {
+    cursor: pointer;
+}
+
+.service-card[role="button"]:focus-visible {
+    outline: 3px solid var(--light-blue);
+    outline-offset: 4px;
+}
+
+/* MOBILE MODAL */
+
+@media (max-width: 480px) {
+
+    .service-modal-content {
+        padding: 35px 25px;
+    }
+
+    .service-modal-content h2 {
+        font-size: 25px;
+    }
+
+}
