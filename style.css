@@ -941,3 +941,179 @@ input {
     }
 
 }
+
+
+/* =========================================
+   KIFARU GLOBAL LOGISTICS
+   SHIPMENT TRACKING INTERFACE
+========================================= */
+
+.tracking {
+    background:
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(37, 133, 217, 0.08),
+            transparent 35%
+        ),
+        #F3F7FC;
+}
+
+.tracking-heading {
+    max-width: 650px;
+    margin-bottom: 40px;
+}
+
+.tracking-heading h2 {
+    color: var(--navy);
+    font-size: clamp(32px, 4vw, 44px);
+    margin-bottom: 15px;
+}
+
+.tracking-heading p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.tracking-interface {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(37, 133, 217, 0.15);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 20px 55px rgba(16, 31, 56, 0.07);
+}
+
+.tracking-info {
+    padding: 50px 45px;
+    background:
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(102, 181, 255, 0.18),
+            transparent 35%
+        ),
+        var(--navy);
+}
+
+.tracking-icon {
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+.tracking-info h3 {
+    color: var(--white);
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.tracking-info > p {
+    color: #C5D4E7;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.tracking-features {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.tracking-features div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #E1EAF5;
+    font-size: 13px;
+}
+
+.feature-indicator {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    background: var(--light-blue);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(102, 181, 255, 0.5);
+}
+
+.tracking-form {
+    padding: 50px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.tracking-form label {
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.tracking-form input {
+    width: 100%;
+    height: 54px;
+    padding: 0 16px;
+    border: 1px solid #D8E1EC;
+    border-radius: 5px;
+    color: var(--navy);
+    font-size: 14px;
+    outline: none;
+    margin-bottom: 16px;
+    transition: border-color 0.25s ease;
+}
+
+.tracking-form input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(37, 133, 217, 0.1);
+}
+
+.tracking-form input::placeholder {
+    color: #9AA8B8;
+}
+
+.tracking-form button {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    background: #DCE5EF;
+    color: #526174;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: not-allowed;
+}
+
+.tracking-form > p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+    margin-top: 16px;
+}
+
+/* TRACKING MOBILE LAYOUT */
+
+@media (max-width: 760px) {
+
+    .tracking-interface {
+        grid-template-columns: 1fr;
+    }
+
+    .tracking-info,
+    .tracking-form {
+        padding: 35px 25px;
+    }
+
+    .tracking-info h3 {
+        font-size: 22px;
+    }
+
+}
