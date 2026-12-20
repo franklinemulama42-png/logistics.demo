@@ -1522,3 +1522,108 @@ body.modal-open {
         font-size: 25px;
     }
 }
+
+
+/* =========================================
+   KIFARU GLOBAL LOGISTICS
+   ANIMATED STATISTICS
+========================================= */
+
+.statistics {
+    position: relative;
+    padding: 90px 0;
+    background: linear-gradient(
+        135deg,
+        #101F38,
+        #172F50,
+        #101F38
+    );
+    overflow: hidden;
+}
+
+.statistics-heading {
+    max-width: 650px;
+    margin: 0 auto 50px;
+    text-align: center;
+}
+
+.statistics-heading .section-label {
+    color: var(--light-blue);
+}
+
+.statistics-heading h2 {
+    margin: 15px 0;
+    color: var(--white);
+    font-size: clamp(27px, 4vw, 38px);
+}
+
+.statistics-heading p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    padding: 35px 20px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(102, 181, 255, 0.2);
+    border-radius: 9px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-6px);
+    background: rgba(255, 255, 255, 0.11);
+}
+
+.stat-number {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--light-blue);
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.stat-title {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.stat-note {
+    display: block;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 12px;
+}
+
+@media (max-width: 900px) {
+    .statistics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .statistics {
+        padding: 65px 0;
+    }
+
+    .statistics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        padding: 28px 18px;
+    }
+}
