@@ -631,4 +631,68 @@ document.addEventListener("keydown", function (event) {
     }
 });
 
+   
+// =========================================
+// ANIMATED STATISTICS COUNTER
+// =========================================
+
+const statisticNumbers = document.querySelectorAll(".stat-number");
+
+const statisticsSection = document.querySelector("#statistics");
+
+let statisticsStarted = false;
+
+function animateStatistics() {
+
+    if (statisticsStarted || !statisticsSection) return;
+
+    const sectionPosition = statisticsSection.getBoundingClientRect().top;
+
+    if (sectionPosition < window.innerHeight * 0.85) {
+
+        statisticsStarted = true;
+
+        statisticNumbers.forEach(function (number) {
+
+            const target = Number(number.dataset.target);
+
+            const duration = 1600;
+
+            const startTime = performance.now();
+
+            function updateNumber(currentTime) {
+
+                const progress = Math.min(
+                    (currentTime - startTime) / duration,
+                    1
+                );
+
+                const easedProgress = 1 - Math.pow(1 - progress, 3);
+
+                const currentNumber = Math.floor(
+                    easedProgress * target
+                );
+
+                number.textContent = currentNumber;
+
+                if (progress < 1) {
+                    requestAnimationFrame(updateNumber);
+                } else {
+                    number.textContent = target;
+                }
+
+            }
+
+            requestAnimationFrame(updateNumber);
+
+        });
+
+    }
+
+}
+
+window.addEventListener("scroll", animateStatistics);
+
+animateStatistics();
+
 });
